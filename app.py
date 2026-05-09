@@ -214,20 +214,19 @@ NEGATIVE_EMOTIONS = {"sadness", "anger", "fear", "disgust"}
 # ───────────────────────── LOAD MODELS ─────────────────────────────────────────
 @st.cache_resource
 def load_emotion_model():
-    '''Load YOUR fine-tuned RoBERTa from emotion_model_v2'''
-    path = "./emotion_model_v2"
-    tokenizer = AutoTokenizer.from_pretrained(path)
-    model     = AutoModelForSequenceClassification.from_pretrained(path)
+    """Load fine-tuned RoBERTa model from Hugging Face"""
+
+    model_name = "DhruvTyagi/emotion-aware-chatbot-model"
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+    model = AutoModelForSequenceClassification.from_pretrained(
+        model_name
+    )
+
     model.eval()
+
     return tokenizer, model
-
-@st.cache_resource
-def load_llm():
-    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-    return genai.GenerativeModel("models/gemini-2.5-flash")
-
-emotion_tokenizer, emotion_model = load_emotion_model()
-llm = load_llm()
 
 # ───────────────────────── HELPER: SAFE HTML ───────────────────────────────────
 def safe_html(text):
