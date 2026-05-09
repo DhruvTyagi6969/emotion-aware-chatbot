@@ -228,6 +228,20 @@ def load_emotion_model():
 
     return tokenizer, model
 
+@st.cache_resource
+def load_llm():
+
+    genai.configure(
+        api_key=st.secrets["GEMINI_API_KEY"]
+    )
+
+    return genai.GenerativeModel(
+        "gemini-2.5-flash"
+    )
+
+emotion_tokenizer, emotion_model = load_emotion_model()
+llm = load_llm()
+
 # ───────────────────────── HELPER: SAFE HTML ───────────────────────────────────
 def safe_html(text):
     return (
