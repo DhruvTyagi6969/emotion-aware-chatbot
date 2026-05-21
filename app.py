@@ -214,13 +214,11 @@ NEGATIVE_EMOTIONS = {"sadness", "anger", "fear", "disgust"}
 # ───────────────────────── LOAD MODELS ─────────────────────────────────────────
 @st.cache_resource
 def load_emotion_model():
-    """Load fine-tuned RoBERTa model from Hugging Face"""
 
     model_name = "DhruvTyagi/emotion-aware-chatbot-model"
 
     tokenizer = AutoTokenizer.from_pretrained(
-        model_name,
-        use_fast=False
+        "roberta-base"
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
