@@ -1,5 +1,6 @@
 streamlit
 torch
+torchvision
 transformers==4.41.2
 google-generativeai
 sentencepiece
