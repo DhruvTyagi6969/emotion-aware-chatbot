@@ -218,8 +218,7 @@ def load_emotion_model():
     model_name = "DhruvTyagi/emotion-aware-chatbot-model"
 
     tokenizer = AutoTokenizer.from_pretrained(
-        model_name,
-        use_fast=False
+        "roberta-base"
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -230,10 +229,18 @@ def load_emotion_model():
 
     return tokenizer, model
 
+
 @st.cache_resource
 def load_llm():
-    genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
-    return genai.GenerativeModel("models/gemini-2.5-flash")
+
+    genai.configure(
+        api_key=st.secrets["GEMINI_API_KEY"]
+    )
+
+    return genai.GenerativeModel(
+        "gemini-2.5-flash"
+    )
+
 
 emotion_tokenizer, emotion_model = load_emotion_model()
 llm = load_llm()
