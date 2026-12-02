@@ -1,9 +1,28 @@
+# Python
 __pycache__/
 *.pyc
 .env
+
+# Virtual environments
+.venv/
 venv/
 chatbot_env/
+
+# Training outputs and checkpoints
 results/
 checkpoint-*/
-.DS_Store
+
+# Model weights
 emotion_model_v2/model.safetensors
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Archives
+*.zip
